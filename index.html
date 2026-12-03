@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- Designed & Developed by Kaushik AI Labs — https://www.kaushikailabs.com -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lily &amp; Felix — The Great Getaway · A London Wedding</title>
+  <meta name="description" content="A cartoon road-trip wedding website concept for Lily Coleman &amp; Felix McCorquodale: St Mary's Church Battersea, bagpipes, a Morris Minor getaway and a wedding breakfast in Belgravia." />
+  <meta name="author" content="Kaushik AI Labs" />
+  <meta name="theme-color" content="#d7263d" />
+  <link rel="author" href="humans.txt" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;800&family=Kalam:wght@700&family=Overpass:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <!-- The cartoon Morris Minor (cloned by script into the intro and the journey bar) -->
+  <template id="carTemplate">
+    <svg class="car" viewBox="0 0 270 130" aria-hidden="true">
+      <g class="car__cans">
+        <path d="M44 90 Q30 104 14 112 M44 92 Q34 112 30 120" fill="none" stroke="#22303f" stroke-width="1.5"/>
+        <rect x="4" y="106" width="14" height="16" rx="2" fill="#c9d3da" stroke="#22303f" stroke-width="2" transform="rotate(-18 11 114)"/>
+        <rect x="22" y="114" width="13" height="14" rx="2" fill="#e6edf1" stroke="#22303f" stroke-width="2" transform="rotate(12 28 121)"/>
+      </g>
+      <g class="car__puffs"><circle class="puff" cx="34" cy="94" r="5"/><circle class="puff" cx="26" cy="90" r="7"/><circle class="puff" cx="16" cy="86" r="9"/></g>
+      <g class="car__body">
+        <path d="M54 94 C46 94 44 86 46 78 C48 68 56 64 68 62 L94 58 C106 34 126 26 152 26 C180 26 196 38 206 58 L234 64 C248 67 254 74 252 84 C251 90 248 94 242 94 Z" fill="#a8d8c8" stroke="#22303f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M64 94 C64 70 112 70 112 94 Z" fill="#8cc4b1" stroke="#22303f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M192 94 C192 70 240 70 240 94 Z" fill="#8cc4b1" stroke="#22303f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M102 58 C112 40 126 34 148 34 L148 58 Z" fill="#cfe8f3" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M154 34 C174 34 188 42 198 58 L154 58 Z" fill="#cfe8f3" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M151 60 L151 90" stroke="#22303f" stroke-width="2"/>
+        <rect x="158" y="66" width="12" height="4" rx="2" fill="#22303f"/>
+        <rect x="38" y="86" width="16" height="7" rx="3" fill="#dfe6ea" stroke="#22303f" stroke-width="2"/>
+        <rect x="246" y="84" width="16" height="7" rx="3" fill="#dfe6ea" stroke="#22303f" stroke-width="2"/>
+        <circle cx="242" cy="70" r="6" fill="#fff6c4" stroke="#22303f" stroke-width="2"/>
+        <path d="M152 26 Q196 30 236 66" fill="none" stroke="#ff6fa3" stroke-width="4"/>
+        <path d="M228 58 l10 -8 2 12z M238 60 l12 -2 -6 10z" fill="#ff6fa3" stroke="#22303f" stroke-width="1.5"/>
+      </g>
+      <g class="car__sign" transform="rotate(-5 46 66)">
+        <path d="M58 70 L66 76" stroke="#22303f" stroke-width="1.5"/>
+        <rect x="0" y="54" width="78" height="22" rx="4" fill="#fffdf6" stroke="#22303f" stroke-width="2.5"/>
+        <text class="car__sign-text" x="39" y="69" text-anchor="middle" font-family="Kalam, cursive" font-size="10" font-weight="700" fill="#d7263d">The McCorquodales</text>
+      </g>
+      <g class="wheel" transform="translate(88 96)">
+        <g class="wheel__spin"><circle r="18" fill="#22303f"/><circle r="9" fill="#dfe6ea"/><path d="M-9 0 H9 M0 -9 V9" stroke="#22303f" stroke-width="2"/></g>
+      </g>
+      <g class="wheel" transform="translate(216 96)">
+        <g class="wheel__spin"><circle r="18" fill="#22303f"/><circle r="9" fill="#dfe6ea"/><path d="M-9 0 H9 M0 -9 V9" stroke="#22303f" stroke-width="2"/></g>
+      </g>
+    </svg>
+  </template>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Intro: start the engine ===== -->
+  <div class="intro" id="intro">
+    <div class="intro__card">
+      <p class="intro__kicker">Battersea · London · October 2026</p>
+      <p class="intro__title">Lily <span>&amp;</span> Felix</p>
+      <p class="intro__sub">present <strong>The Great Getaway</strong></p>
+      <div class="intro__car" id="introCar"></div>
+      <button class="btn btn--red" id="startEngine" type="button">🔑 Start the engine</button>
+      <p class="intro__fine">Sound effects play only when you press a button.</p>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Lily and Felix, back to the start">L<span>♥</span>F</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#engaged">The News</a>
+      <a href="#church">Church</a>
+      <a href="#getaway">Getaway</a>
+      <a href="#breakfast">Breakfast</a>
+      <a href="#france">France</a>
+      <a href="#invitation">Invitation</a>
+      <a href="#rsvp" class="nav__cta">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <p class="sign sign--blue">⬆ Battersea · St Mary's Church</p>
+        <h1>Lily Coleman<span>&amp;</span>Felix McCorquodale</h1>
+        <p class="hero__lede">A romantic London wedding, a skirl of bagpipes, and a getaway in a Morris Minor. Buckle up.</p>
+        <p class="badges"><span>✅ Married · October 2026</span><span>📍 Battersea &amp; Belgravia, London</span></p>
+        <div class="hero__actions">
+          <a class="btn btn--red" href="#engaged">🚗 Start the journey</a>
+          <button class="btn btn--ghost" id="honk" type="button">📯 Honk!</button>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg class="scene__sky" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe4ff"/><stop offset="1" stop-color="#fff4dc"/></linearGradient>
+          </defs>
+          <rect width="1200" height="380" fill="url(#sky)"/>
+          <g class="cloud cloud--1"><ellipse cx="180" cy="70" rx="60" ry="22" fill="#fff"/><ellipse cx="220" cy="58" rx="40" ry="24" fill="#fff"/></g>
+          <g class="cloud cloud--2"><ellipse cx="760" cy="50" rx="70" ry="22" fill="#fff"/><ellipse cx="800" cy="38" rx="44" ry="24" fill="#fff"/></g>
+          <g class="cloud cloud--3"><ellipse cx="1040" cy="96" rx="50" ry="18" fill="#fff"/></g>
+          <!-- Battersea Power Station -->
+          <g fill="#c9a98c" stroke="#22303f" stroke-width="3">
+            <rect x="60" y="210" width="220" height="110"/>
+            <rect x="70" y="120" width="18" height="100"/><rect x="252" y="120" width="18" height="100"/>
+            <rect x="110" y="140" width="18" height="80"/><rect x="212" y="140" width="18" height="80"/>
+          </g>
+          <g fill="#fff" opacity=".9"><circle class="steam" cx="79" cy="108" r="10"/><circle class="steam" cx="261" cy="108" r="10"/></g>
+          <!-- Albert Bridge -->
+          <g stroke="#22303f" stroke-width="3" fill="none">
+            <path d="M300 290 L620 290" stroke-width="6"/>
+            <rect x="360" y="200" width="20" height="94" fill="#fff3f6"/><rect x="540" y="200" width="20" height="94" fill="#fff3f6"/>
+            <path d="M370 200 L310 290 M370 200 L430 290 M370 200 L450 290 M550 200 L490 290 M550 200 L470 290 M550 200 L610 290" stroke="#ff8fb4" stroke-width="2.5"/>
+            <path d="M362 200 l8 -16 8 16 M542 200 l8 -16 8 16" fill="#ffd166"/>
+          </g>
+          <g class="bulbs"><circle cx="330" cy="285" r="3"/><circle cx="410" cy="285" r="3"/><circle cx="460" cy="285" r="3"/><circle cx="510" cy="285" r="3"/><circle cx="590" cy="285" r="3"/></g>
+          <!-- Big Ben -->
+          <g stroke="#22303f" stroke-width="3">
+            <rect x="680" y="150" width="46" height="170" fill="#e0c27a"/>
+            <path d="M676 150 L703 92 L730 150 Z" fill="#7c8f8a"/>
+            <circle cx="703" cy="176" r="15" fill="#fffdf6"/>
+            <path class="clock-hand" d="M703 176 L703 166" stroke-width="2.5"/>
+            <path d="M703 176 L711 176" stroke-width="2.5"/>
+          </g>
+          <!-- St Mary's Church, Battersea -->
+          <g stroke="#22303f" stroke-width="3">
+            <rect x="880" y="220" width="160" height="100" fill="#d8b48c"/>
+            <rect x="936" y="170" width="48" height="60" fill="#e9cfa8"/>
+            <path d="M936 170 L960 70 L984 170 Z" fill="#3f6b5e"/>
+            <path d="M944 320 L944 278 Q960 260 976 278 L976 320 Z" fill="#7a4a2a"/>
+            <circle cx="960" cy="198" r="9" fill="#fffdf6"/>
+            <path d="M960 70 L960 54 M954 60 L966 60" stroke-width="2.5"/>
+          </g>
+          <!-- bunting -->
+          <path d="M0 22 Q300 70 600 22 Q900 70 1200 22" fill="none" stroke="#22303f" stroke-width="1.5"/>
+          <g class="bunting" stroke="#22303f" stroke-width="1.5">
+            <path d="M60 33 l16 2 -9 18z" fill="#d7263d"/><path d="M140 46 l16 2 -9 18z" fill="#fffdf6"/><path d="M220 54 l16 1 -8 18z" fill="#2b59c3"/><path d="M300 57 l16 0 -8 18z" fill="#d7263d"/><path d="M380 55 l16 -1 -8 18z" fill="#fffdf6"/><path d="M460 49 l16 -2 -7 18z" fill="#2b59c3"/><path d="M540 37 l16 -3 -6 18z" fill="#d7263d"/>
+            <path d="M660 33 l16 2 -9 18z" fill="#fffdf6"/><path d="M740 46 l16 2 -9 18z" fill="#2b59c3"/><path d="M820 54 l16 1 -8 18z" fill="#d7263d"/><path d="M900 57 l16 0 -8 18z" fill="#fffdf6"/><path d="M980 55 l16 -1 -8 18z" fill="#2b59c3"/><path d="M1060 49 l16 -2 -7 18z" fill="#d7263d"/><path d="M1140 37 l16 -3 -6 18z" fill="#fffdf6"/>
+          </g>
+          <!-- road -->
+          <rect y="318" width="1200" height="62" fill="#4a5563"/>
+          <path class="road-dash" d="M0 350 H1200" stroke="#fffdf6" stroke-width="5" stroke-dasharray="34 26"/>
+        </svg>
+        <div class="scene__car" id="heroCar"></div>
+      </div>
+    </section>
+
+    <!-- ===== Countdown ===== -->
+    <section class="departures" aria-label="Wedding countdown — finished">
+      <p class="departures__label">🚦 Departure in…</p>
+      <div class="countdown" id="countdown">
+        <div><span id="cdDays">000</span><small>days</small></div>
+        <div><span id="cdHours">00</span><small>hrs</small></div>
+        <div><span id="cdMins">00</span><small>mins</small></div>
+        <div><span id="cdSecs">00</span><small>secs</small></div>
+      </div>
+      <p class="departures__done" id="cdDone">And they're off! 🚗💨 Lily &amp; Felix are married.</p>
+    </section>
+
+    <!-- ===== Stop 0: the news ===== -->
+    <section class="stop" id="engaged">
+      <div class="stop__head">
+        <p class="sign sign--green">Mile 0 · The News</p>
+        <h2>“Bish bash bosh.”</h2>
+      </div>
+      <div class="news">
+        <div class="post">
+          <p class="post__date">September 2025 · the engagement announcement</p>
+          <p class="post__text">“WHAT A SUMMER!!! I get to marry my besstttt friendddd.” <span aria-hidden="true">💍</span></p>
+          <p class="post__text post__text--small">“Think it's safe to say our fam don't mess around… <strong>Bish bash bosh.</strong>”</p>
+          <button class="btn btn--yellow" id="bishBash" type="button">💥 Bish! Bash! Bosh!</button>
+          <div class="bursts" id="bursts" aria-hidden="true"><span>BISH!</span><span>BASH!</span><span>BOSH!</span></div>
+        </div>
+        <div class="polaroids">
+          <figure class="polaroid"><img src="images/big-ben.jpg" alt="Big Ben and the Houses of Parliament at sunset with light trails on the bridge" loading="lazy" /><figcaption>London calling</figcaption></figure>
+          <figure class="polaroid"><img src="images/red-bus.jpg" alt="A red London double-decker bus at night among bright lights" loading="lazy" /><figcaption>Big city, big news</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stop 1: church ===== -->
+    <section class="stop stop--church" id="church">
+      <div class="stop__head">
+        <p class="sign sign--brown">⛪ St Mary's Church, Battersea</p>
+        <h2>“I do.”</h2>
+      </div>
+      <div class="split">
+        <figure class="photo photo--tilt-l"><img src="images/st-marys.jpg" alt="St Mary's Church, Battersea, with its slender spire beside the Thames at golden hour" loading="lazy" /><figcaption>St Mary's Church, on the Thames at Battersea</figcaption></figure>
+        <div class="card">
+          <h3>Look one: the vows</h3>
+          <p>For the ceremony Lily wore an elegant ivory gown with a draped neckline and a billowing, fairytale train — the first of two wedding dresses.</p>
+          <h3>Then — the pipes!</h3>
+          <p>The newlyweds emerged from the church to the sound of bagpipes.</p>
+          <button class="btn btn--blue" id="playPipes" type="button" aria-pressed="false">🎶 Play the pipes</button>
+          <figure class="photo photo--small photo--tilt-r"><img src="images/bagpiper.jpg" alt="A bagpiper in a kilt playing on a London bridge" loading="lazy" /><figcaption>A London piper (illustrative)</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stop 2: getaway ===== -->
+    <section class="stop stop--getaway" id="getaway">
+      <div class="stop__head">
+        <p class="sign sign--blue">🌉 The Getaway</p>
+        <h2>Hop in, Mr &amp; Mrs!</h2>
+      </div>
+      <div class="split split--flip">
+        <figure class="photo photo--tilt-r"><img src="images/morris-minor.jpg" alt="A classic white Morris Minor 1000 parked on grass" loading="lazy" /><figcaption>A Morris Minor 1000 — the getaway car's model (illustrative)</figcaption></figure>
+        <div class="card">
+          <h3>A Morris Minor, of course</h3>
+          <p>The couple hopped into a classic Morris Minor decorated with a sign reading <strong>“The McCorquodales”</strong>.</p>
+          <p>Make your own getaway sign — it goes on every Morris Minor on this page:</p>
+          <label class="sign-editor" for="signInput">
+            <span>Your sign</span>
+            <input id="signInput" type="text" maxlength="22" value="The McCorquodales" autocomplete="off" />
+          </label>
+          <div class="sign-presets">
+            <button type="button" data-sign="The McCorquodales">The McCorquodales</button>
+            <button type="button" data-sign="Just Married!">Just Married!</button>
+            <button type="button" data-sign="Bish Bash Bosh">Bish Bash Bosh</button>
+          </div>
+          <button class="btn btn--red" id="toot" type="button">📯 Toot toot!</button>
+        </div>
+      </div>
+      <div class="river">
+        <figure class="photo"><img src="images/albert-bridge.jpg" alt="The pastel-painted Albert Bridge over the Thames on a sunny day" loading="lazy" /><figcaption>Albert Bridge, Battersea</figcaption></figure>
+        <figure class="photo"><img src="images/power-station.jpg" alt="Battersea Power Station with its four white chimneys" loading="lazy" /><figcaption>Battersea Power Station</figcaption></figure>
+        <p class="river__note">Battersea landmarks along the river. The couple's actual route isn't reported — enjoy the scenery.</p>
+      </div>
+    </section>
+
+    <!-- ===== Stop 3: breakfast ===== -->
+    <section class="stop stop--breakfast" id="breakfast">
+      <div class="stop__head">
+        <p class="sign sign--green">🍽 Wild by Tart, Belgravia</p>
+        <h2>The Wedding Breakfast</h2>
+      </div>
+
+      <div class="split">
+        <div class="doll-card">
+          <svg class="doll" id="doll" viewBox="0 0 200 300" role="img" aria-label="Cartoon bride: ivory gown with a long train">
+            <g class="doll__look doll__look--gown">
+              <path d="M78 112 L122 112 L150 268 Q190 274 196 290 L40 290 Q36 274 50 268 Z" fill="#fffaf0" stroke="#22303f" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M150 268 Q190 274 196 290 L150 290 Z" fill="#f3ead6" stroke="#22303f" stroke-width="2"/>
+              <path d="M84 112 Q100 132 116 112" fill="none" stroke="#22303f" stroke-width="2.5"/>
+              <path d="M70 230 Q100 240 140 226" fill="none" stroke="#e9dcc0" stroke-width="3"/>
+            </g>
+            <g class="doll__look doll__look--mini" hidden>
+              <path d="M80 112 L120 112 L132 196 L68 196 Z" fill="#fffdf6" stroke="#22303f" stroke-width="3" stroke-linejoin="round"/>
+              <g class="feathers" fill="#fffdf6" stroke="#b9b1a0" stroke-width="1.2">
+                <ellipse cx="72" cy="196" rx="7" ry="12" transform="rotate(15 72 196)"/><ellipse cx="86" cy="200" rx="7" ry="12"/><ellipse cx="100" cy="201" rx="7" ry="12"/><ellipse cx="114" cy="200" rx="7" ry="12"/><ellipse cx="128" cy="196" rx="7" ry="12" transform="rotate(-15 128 196)"/>
+                <ellipse cx="80" cy="168" rx="6" ry="10"/><ellipse cx="100" cy="170" rx="6" ry="10"/><ellipse cx="120" cy="168" rx="6" ry="10"/>
+              </g>
+              <rect x="82" y="208" width="10" height="56" rx="5" fill="#f2c9a5" stroke="#22303f" stroke-width="2"/>
+              <rect x="108" y="208" width="10" height="56" rx="5" fill="#f2c9a5" stroke="#22303f" stroke-width="2"/>
+              <path d="M76 262 h22 v14 h-22z M102 262 h22 v14 h-22z" fill="#ff6fa3" stroke="#22303f" stroke-width="2.5"/>
+              <path d="M76 276 h22 v8 h-22z M102 276 h22 v8 h-22z" fill="#d94c85" stroke="#22303f" stroke-width="2.5"/>
+            </g>
+            <path d="M78 116 Q60 150 64 176" fill="none" stroke="#f2c9a5" stroke-width="10" stroke-linecap="round"/>
+            <path d="M122 116 Q140 150 136 176" fill="none" stroke="#f2c9a5" stroke-width="10" stroke-linecap="round"/>
+            <rect x="94" y="90" width="12" height="20" fill="#f2c9a5"/>
+            <circle cx="100" cy="70" r="28" fill="#f2c9a5" stroke="#22303f" stroke-width="3"/>
+            <path d="M70 70 Q66 34 100 36 Q136 36 130 72 Q124 50 100 50 Q80 50 70 70 Z" fill="#c98c4e" stroke="#22303f" stroke-width="2.5"/>
+            <path d="M74 66 Q60 100 72 110 M126 66 Q140 100 128 110" fill="none" stroke="#c98c4e" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="90" cy="72" r="3" fill="#22303f"/><circle cx="110" cy="72" r="3" fill="#22303f"/>
+            <path d="M92 84 Q100 90 108 84" fill="none" stroke="#d7263d" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="outfit-toggle" role="group" aria-label="Choose outfit">
+            <button type="button" data-look="gown" aria-pressed="true">Look 1 · Vows</button>
+            <button type="button" data-look="mini" aria-pressed="false">Look 2 · Breakfast</button>
+          </div>
+          <p class="doll-card__caption" id="dollCaption">Ivory, draped neckline, fairytale train.</p>
+        </div>
+        <div class="card">
+          <h3>Outfit change!</h3>
+          <p>For the wedding breakfast, Lily changed into a white feathered minidress and statement pink platform heels. Try both looks.</p>
+          <p>The breakfast was held at Wild by Tart in Belgravia — a grand three-course meal for the guests.</p>
+          <div class="menu">
+            <p class="menu__title">Menu</p>
+            <p class="menu__line">A grand three-course meal</p>
+            <p class="menu__line"><span>Star of the show</span>Barbary duck</p>
+            <p class="menu__line"><span>Wedding cake</span>by The Clementine Kitchen</p>
+            <p class="menu__note">Only the highlights were reported — the full menu wasn't published.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-favours">
+        <div class="favour">
+          <h3>Personalised maracas 🪇</h3>
+          <p>Every place setting had personalised maracas. Put your name on a pair and give them a shake.</p>
+          <div class="maracas" id="maracas" aria-hidden="true">
+            <svg class="maraca maraca--l" viewBox="0 0 80 200"><rect x="34" y="96" width="12" height="96" rx="6" fill="#c98c4e" stroke="#22303f" stroke-width="3"/><ellipse cx="40" cy="58" rx="34" ry="48" fill="#ff6fa3" stroke="#22303f" stroke-width="3"/><path d="M10 40 Q40 52 70 40 M8 66 Q40 78 72 66" fill="none" stroke="#ffd166" stroke-width="5"/><text class="maraca__name" x="40" y="58" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="13" fill="#22303f">Lily</text></svg>
+            <svg class="maraca maraca--r" viewBox="0 0 80 200"><rect x="34" y="96" width="12" height="96" rx="6" fill="#c98c4e" stroke="#22303f" stroke-width="3"/><ellipse cx="40" cy="58" rx="34" ry="48" fill="#2b59c3" stroke="#22303f" stroke-width="3"/><path d="M10 40 Q40 52 70 40 M8 66 Q40 78 72 66" fill="none" stroke="#ffd166" stroke-width="5"/><text class="maraca__name" x="40" y="58" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="13" fill="#fffdf6">Felix</text></svg>
+          </div>
+          <label class="sign-editor" for="maracaName"><span>Your name</span><input id="maracaName" type="text" maxlength="12" placeholder="e.g. Sam" autocomplete="off" /></label>
+          <button class="btn btn--yellow" id="shake" type="button">🪇 Shake!</button>
+        </div>
+        <div class="favour">
+          <h3>“happy tears”</h3>
+          <p>Napkins were embroidered with the phrase “happy tears”. Watch the needle go.</p>
+          <div class="napkin" id="napkin">
+            <svg viewBox="0 0 300 160" role="img" aria-label="A napkin embroidered with the words happy tears">
+              <text class="stitch" x="150" y="98" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="54">happy tears</text>
+            </svg>
+          </div>
+          <button class="btn btn--ghost" id="restitch" type="button">🧵 Stitch it again</button>
+        </div>
+      </div>
+
+      <div class="belgravia">
+        <figure class="photo photo--tilt-l"><img src="images/eaton-square.jpg" alt="Elegant brick and stucco townhouses on Eaton Square, Belgravia" loading="lazy" /><figcaption>Eaton Square, Belgravia</figcaption></figure>
+        <figure class="photo photo--tilt-r"><img src="images/kinnerton.jpg" alt="A white-painted mews house on Kinnerton Street, Belgravia" loading="lazy" /><figcaption>A Belgravia mews</figcaption></figure>
+        <figure class="photo photo--tilt-l"><img src="images/maracas.jpg" alt="A basket of colourful painted maracas" loading="lazy" /><figcaption>Maracas, ready to shake (illustrative)</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== Stop 4: France ===== -->
+    <section class="stop stop--france" id="france">
+      <div class="stop__head">
+        <p class="sign sign--france">🗼 Next adventure: France</p>
+        <h2>Bon voyage!</h2>
+      </div>
+      <div class="postcard">
+        <div class="postcard__photos">
+          <img src="images/eiffel.jpg" alt="The Eiffel Tower framed by blossoming trees in spring" loading="lazy" />
+          <img src="images/lavender.jpg" alt="Rows of purple lavender under a wide summer sky" loading="lazy" />
+        </div>
+        <div class="postcard__back">
+          <span class="postcard__stamp" aria-hidden="true">✈︎<br />LOVE</span>
+          <p class="postcard__text">Their wedding breakfast table hinted that the couple's “next adventure” would be in France — and soon afterwards came sun-drenched snaps from what looked like a honeymoon. Lily called the whole thing the “best weekend ever”.</p>
+          <p class="postcard__sign">Wish you were here! — L &amp; F</p>
+          <p class="postcard__address">To: Everyone who danced<br />at the wedding breakfast<br />Belgravia, London</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Invitation (fold-out map) ===== -->
+    <section class="stop stop--invite" id="invitation">
+      <div class="stop__head">
+        <p class="sign sign--blue">🗺 Your invitation</p>
+        <h2>Unfold the Map</h2>
+      </div>
+      <div class="map" id="map">
+        <div class="map__panel map__panel--l flap">
+          <div class="flap__in">
+            <p class="map__step">Stop 1</p>
+            <p class="map__title">The Ceremony</p>
+            <p>St Mary's Church<br />Battersea, London</p>
+            <p class="map__icon" aria-hidden="true">⛪🎶</p>
+            <p class="map__small">Exit to bagpipes</p>
+          </div>
+          <div class="flap__out">
+            <p class="map__cover-title">Lily &amp; Felix</p>
+            <p class="map__cover-sub">The Great Getaway · Route map</p>
+            <p class="map__cover-hint">Tap “Unfold the map” ↓</p>
+          </div>
+        </div>
+        <div class="map__panel map__panel--c">
+          <p class="map__small">Together with their families</p>
+          <p class="map__names">Lily Coleman<span>&amp;</span>Felix McCorquodale</p>
+          <p class="map__small">invite you along for the ride as they marry<br />in London, October 2026</p>
+          <svg class="map__route" viewBox="0 0 220 90" aria-hidden="true"><path d="M10 70 C60 10 120 90 210 20" fill="none" stroke="#d7263d" stroke-width="3" stroke-dasharray="6 6"/><circle cx="10" cy="70" r="7" fill="#2b59c3"/><circle cx="210" cy="20" r="7" fill="#1e7b4f"/></svg>
+          <p class="map__small">Dress: ready to dance · Maracas provided</p>
+        </div>
+        <div class="map__panel map__panel--r flap">
+          <div class="flap__in">
+            <p class="map__step">Stop 2</p>
+            <p class="map__title">The Breakfast</p>
+            <p>Wild by Tart<br />Belgravia, London</p>
+            <p class="map__icon" aria-hidden="true">🦆🎂🪇</p>
+            <p class="map__small">Three courses &amp; dancing</p>
+          </div>
+          <div class="flap__out flap__out--plain"></div>
+        </div>
+      </div>
+      <div class="center"><button class="btn btn--red" id="unfold" type="button" aria-expanded="false" aria-controls="map">🗺 Unfold the map</button></div>
+    </section>
+
+    <!-- ===== RSVP ===== -->
+    <section class="stop stop--rsvp" id="rsvp">
+      <div class="stop__head">
+        <p class="sign sign--green">🎟 Save a seat</p>
+        <h2>Hop In!</h2>
+        <p class="rsvp-closed">🚗 RSVPs are closed — this car has already left! The form is kept live so you can try it.</p>
+      </div>
+      <form class="rsvp" id="rsvpForm" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="nameError" />
+          <span class="field__error" id="nameError"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="emailError" />
+          <span class="field__error" id="emailError"></span>
+        </div>
+        <fieldset class="field">
+          <legend>Coming along?</legend>
+          <label class="choice"><input type="radio" name="attend" value="yes" checked /> <span>Wouldn't miss it!</span></label>
+          <label class="choice"><input type="radio" name="attend" value="no" /> <span>Sadly can't make it</span></label>
+        </fieldset>
+        <fieldset class="field" id="vehicleField">
+          <legend>Choose your getaway vehicle</legend>
+          <div class="vehicles">
+            <label><input type="radio" name="vehicle" value="morris" checked /><span>🚗<b>Morris Minor</b></span></label>
+            <label><input type="radio" name="vehicle" value="bus" /><span>🚌<b>Red bus</b></span></label>
+            <label><input type="radio" name="vehicle" value="cab" /><span>🚕<b>Black cab</b></span></label>
+            <label><input type="radio" name="vehicle" value="bike" /><span>🚲<b>Bicycle</b></span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="song">One song for the dance floor</label>
+          <input id="song" name="song" type="text" />
+        </div>
+        <button class="btn btn--red" type="submit">🎟 Save my seat</button>
+        <p class="rsvp__note">Design demo: replies are not sent anywhere.</p>
+      </form>
+      <div class="rsvp-thanks" id="rsvpThanks" hidden tabindex="-1">
+        <div class="boarding">
+          <div class="boarding__main">
+            <p class="boarding__label">Boarding pass · The Great Getaway</p>
+            <p class="boarding__name" id="passName"></p>
+            <p class="boarding__route">St Mary's, Battersea → Belgravia</p>
+            <p id="passMsg"></p>
+          </div>
+          <div class="boarding__stub"><span id="passVehicle">🚗</span><small>Seat</small><b id="passSeat">1A</b></div>
+        </div>
+        <button class="btn btn--ghost" id="rsvpAgain" type="button">Change my reply</button>
+      </div>
+    </section>
+
+    <!-- ===== Credits ===== -->
+    <section class="stop stop--credits">
+      <details class="credits">
+        <summary>📸 Photo credits &amp; sources</summary>
+        <p>Photographs are from Wikimedia Commons, used under the licences listed and resized for the web. They show London and France landmarks and are illustrative — no photograph of the couple, the actual car or the venues on the day is reproduced. Cartoon artwork is original. <a href="https://www.tatler.com/article/felix-mccorquodale-and-lily-coleman-tie-the-knot-surrounded-by-loved-ones-including-annabel-croft-and-honour-wainwright" target="_blank" rel="noopener">Read the original report in Tatler</a>.</p>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church_in_Battersea.jpg" target="_blank" rel="noopener">St Mary's Church in Battersea</a> — The Cosmonaut, <a href="https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en" target="_blank" rel="noopener">CC BY-SA 2.5 CA</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Battersea_Power_Station_in_London.jpg" target="_blank" rel="noopener">Battersea Power Station in London</a> — Gaetan Lee, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Albert_Bridge_London_2020_01.jpg" target="_blank" rel="noopener">Albert Bridge London 2020</a> — Julian Herzog, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:1-7_Eaton_Square,_Belgravia_(North_Face_-_01).jpg" target="_blank" rel="noopener">1–7 Eaton Square, Belgravia</a> — Doyle of London, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:44_Kinnerton_Street,_Belgravia,_March_2026.jpg" target="_blank" rel="noopener">44 Kinnerton Street, Belgravia</a> — No Swan So Fine, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Morris_Minor_1000_BW_2017-07-16_14-48-11.jpg" target="_blank" rel="noopener">Morris Minor 1000</a> — Berthold Werner, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Bagpiper_on_Westminster_Bridge_-_2026-05-16.jpg" target="_blank" rel="noopener">Bagpiper on Westminster Bridge</a> — Martin Pettitt, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Colorful_Maracas.JPG" target="_blank" rel="noopener">Colorful Maracas</a> — Taman Renyah, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Big_Ben_at_sunset_-_2014-10-27_17-30.jpg" target="_blank" rel="noopener">Big Ben at sunset</a> — Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:London_red_bus_(15758057982).jpg" target="_blank" rel="noopener">London red bus</a> — Moyan Brenn, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Paris_-_The_Eiffel_Tower_in_spring_-_2307.jpg" target="_blank" rel="noopener">The Eiffel Tower in spring</a> — Jorge Royan, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Lavender_in_Provence,_France_(51694933161).jpg" target="_blank" rel="noopener">Lavender in Provence</a> — dronepicr, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <!-- ===== Journey bar ===== -->
+  <nav class="journey" id="journey" aria-label="Journey progress">
+    <div class="journey__road">
+      <button class="journey__stop" type="button" data-target="church" style="--at:4%">⛪<span>Church</span></button>
+      <button class="journey__stop" type="button" data-target="getaway" style="--at:36%">🌉<span>Getaway</span></button>
+      <button class="journey__stop" type="button" data-target="breakfast" style="--at:66%">🍽<span>Belgravia</span></button>
+      <button class="journey__stop" type="button" data-target="france" style="--at:96%">🗼<span>France</span></button>
+      <div class="journey__car" id="journeyCar" aria-hidden="true"></div>
+    </div>
+  </nav>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="site-footer__top">
+      <p class="site-footer__names">Lily <span>&amp;</span> Felix</p>
+      <p>The Great Getaway · Battersea → Belgravia → France</p>
+    </div>
+    <p class="site-footer__disclaimer">
+      Design concept inspired by the wedding of Lily Coleman &amp; Felix McCorquodale as reported by
+      <a href="https://www.tatler.com/article/felix-mccorquodale-and-lily-coleman-tie-the-knot-surrounded-by-loved-ones-including-annabel-croft-and-honour-wainwright" target="_blank" rel="noopener">Tatler (13 October 2026)</a>.
+      Not affiliated with or endorsed by the couple or their families. Cartoons, invitation wording and games are illustrative.
+    </p>
+    <div class="site-footer__bottom">
+      <p>© 2026 Wedding website demo.</p>
+      <a href="https://www.kaushikailabs.com/?utm_source=lily-and-felix-london-demo&utm_medium=footer-credit&utm_campaign=client-sites"
+         target="_blank" rel="noopener"
+         aria-label="Designed and developed by Kaushik AI Labs (opens in a new tab)"
+         style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;line-height:1;color:rgba(255,255,255,.6);text-decoration:none;white-space:nowrap">
+        <span>Designed &amp; Developed by</span>
+        <svg viewBox="0 0 40 40" width="18" height="18" fill="none" aria-hidden="true" style="flex-shrink:0">
+          <path d="M13 3h14c5.5 0 10 4.5 10 10v10c0 5.5-4.5 10-10 10H17l-8.5 5.5V33.2C5.4 31.5 3 27.7 3 23V13C3 7.5 7.5 3 13 3Z" fill="#f7c948"/>
+          <path d="M13.5 10.5v19M14.5 21.5l9.5-9.5M16.5 20.5 26.5 29.5" stroke="#150f33" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27.5" cy="10.5" r="3.4" fill="#8b5cf6" stroke="#f7c948" stroke-width="1.6"/>
+        </svg>
+        <span style="color:#fff;font-weight:600">Kaushik AI Labs</span>
+      </a>
+    </div>
+  </footer>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+﻿[
+    {
+        "key":  "st-marys",
+        "file":  "st-marys.jpg",
+        "title":  "File:St Mary\u0027s Church in Battersea.jpg",
+        "author":  "The Cosmonaut",
+        "license":  "CC BY-SA 2.5 ca",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
+        "source":  "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church_in_Battersea.jpg"
+    },
+    {
+        "key":  "power-station",
+        "file":  "power-station.jpg",
+        "title":  "File:Battersea Power Station in London.jpg",
+        "author":  "Gaetan Lee from London, UK",
+        "license":  "CC BY 2.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by/2.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Battersea_Power_Station_in_London.jpg"
+    },
+    {
+        "key":  "albert-bridge",
+        "file":  "albert-bridge.jpg",
+        "title":  "File:Albert Bridge London 2020 01.jpg",
+        "author":  "Julian Herzog (Website)",
+        "license":  "CC BY 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Albert_Bridge_London_2020_01.jpg"
+    },
+    {
+        "key":  "eaton-square",
+        "file":  "eaton-square.jpg",
+        "title":  "File:1-7 Eaton Square, Belgravia (North Face - 01).jpg",
+        "author":  "Doyle of London",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:1-7_Eaton_Square,_Belgravia_(North_Face_-_01).jpg"
+    },
+    {
+        "key":  "kinnerton",
+        "file":  "kinnerton.jpg",
+        "title":  "File:44 Kinnerton Street, Belgravia, March 2026.jpg",
+        "author":  "No Swan So Fine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:44_Kinnerton_Street,_Belgravia,_March_2026.jpg"
+    },
+    {
+        "key":  "morris-minor",
+        "file":  "morris-minor.jpg",
+        "title":  "File:Morris Minor 1000 BW 2017-07-16 14-48-11.jpg",
+        "author":  "Berthold Werner",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Morris_Minor_1000_BW_2017-07-16_14-48-11.jpg"
+    },
+    {
+        "key":  "bagpiper",
+        "file":  "bagpiper.jpg",
+        "title":  "File:Bagpiper on Westminster Bridge - 2026-05-16.jpg",
+        "author":  "Martin Pettitt",
+        "license":  "CC BY 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Bagpiper_on_Westminster_Bridge_-_2026-05-16.jpg"
+    },
+    {
+        "key":  "maracas",
+        "file":  "maracas.jpg",
+        "title":  "File:Colorful Maracas.JPG",
+        "author":  "Taman Renyah",
+        "license":  "CC BY-SA 3.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Colorful_Maracas.JPG"
+    },
+    {
+        "key":  "big-ben",
+        "file":  "big-ben.jpg",
+        "title":  "File:Big Ben at sunset - 2014-10-27 17-30.jpg",
+        "author":  "Colin",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Big_Ben_at_sunset_-_2014-10-27_17-30.jpg"
+    },
+    {
+        "key":  "red-bus",
+        "file":  "red-bus.jpg",
+        "title":  "File:London red bus (15758057982).jpg",
+        "author":  "Moyan Brenn from Italy",
+        "license":  "CC BY 2.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by/2.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:London_red_bus_(15758057982).jpg"
+    },
+    {
+        "key":  "eiffel",
+        "file":  "eiffel.jpg",
+        "title":  "File:Paris - The Eiffel Tower in spring - 2307.jpg",
+        "author":  "Jorge Royan",
+        "license":  "CC BY-SA 3.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Paris_-_The_Eiffel_Tower_in_spring_-_2307.jpg"
+    },
+    {
+        "key":  "lavender",
+        "file":  "lavender.jpg",
+        "title":  "File:Lavender in Provence, France (51694933161).jpg",
+        "author":  "dronepicr",
+        "license":  "CC BY 2.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by/2.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Lavender_in_Provence,_France_(51694933161).jpg"
+    }
+]

@@ -1,0 +1,7 @@
+/* TEAM */
+Designed & Developed by Kaushik AI Labs — https://www.kaushikailabs.com
+
+/* SITE */
+Demo: Lily & Felix — The Great Getaway, a cartoon road-trip wedding (design concept)
+Standards: HTML5, CSS3, vanilla JavaScript, Web Audio
+Artwork: original inline SVG cartoons; photos from Wikimedia Commons (see credits section)
